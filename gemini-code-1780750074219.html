@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Printer World | Expert Repair & Rental Services in Pune</title>
+    <style>
+        /* Global & Reset Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            color: #2d3748;
+            line-height: 1.6;
+            background-color: #f7fafc;
+        }
+
+        /* Premium Header & Navigation */
+        header {
+            background-color: #1a202c;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #ecc94b; /* Gold accent */
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #e2e8f0;
+            margin-left: 25px;
+            font-weight: 600;
+            font-size: 15px;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #ecc94b;
+        }
+
+        .cta-btn {
+            background-color: #ecc94b;
+            color: #1a202c;
+            padding: 12px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(236, 201, 75, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .cta-btn:hover {
+            background-color: #fff;
+            color: #1a202c;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Showcase Section */
+        .hero {
+            margin-top: 80px;
+            padding: 80px 8% 60px 8%;
+            background: linear-gradient(180deg, #edf2f7 0%, #f7fafc 100%);
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 46px;
+            color: #1a202c;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 19px;
+            color: #4a5568;
+            max-width: 800px;
+            margin: 0 auto 50px auto;
+        }
+
+        /* Image Showcase Grid */
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .showcase-item {
+            height: 280px;
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .showcase-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        /* Image placeholders for Backgrounds */
+        .item-printer { background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.75)), url('https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?auto=format&fit=crop&w=600&q=80'); }
+        .item-laptop { background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.75)), url('https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=600&q=80'); }
+        .item-plotter { background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.75)), url('https://images.unsplash.com/photo-1534224039826-c7a0dea0e66a?auto=format&fit=crop&w=600&q=80'); }
+        .item-projector { background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.75)), url('https://images.unsplash.com/photo-1535016120720-40c646be5580?auto=format&fit=crop&w=600&q=80'); }
+
+        .showcase-item h3 {
+            color: white;
+            font-size: 22px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+        }
+
+        /* Convenience Badges Section (Doorstep / On-site) */
+        .convenience-banner {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background-color: #fff;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            color: #2b6cb0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Services Section styling */
+        .services {
+            padding: 100px 8%;
+            background-color: #ffffff;
+            text-align: center;
+        }
+
+        .services h2 {
+            font-size: 36px;
+            color: #1a202c;
+            margin-bottom: 50px;
+            font-weight: 800;
+        }
+
+        .services h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: #ecc94b;
+            margin: 15px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        .service-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: #f7fafc;
+            padding: 35px 25px;
+            border-radius: 12px;
+            text-align: left;
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+            border-top: 5px solid #1a202c;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            border-top-color: #ecc94b;
+        }
+
+        .service-card h4 {
+            font-size: 20px;
+            color: #1a202c;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .service-card p {
+            color: #4a5568;
+            font-size: 15px;
+        }
+
+        /* Contact Section */
+        .contact-bar {
+            background-color: #1a202c;
+            color: white;
+            text-align: center;
+            padding: 80px 8%;
+        }
+
+        .contact-bar h2 {
+            font-size: 34px;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .contact-bar p {
+            color: #a0aec0;
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .phone-link {
+            display: inline-block;
+            font-size: 32px;
+            color: #ecc94b;
+            text-decoration: none;
+            font-weight: 800;
+            padding: 15px 40px;
+            border: 2px dashed #ecc94b;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .phone-link:hover {
+            background-color: #ecc94b;
+            color: #1a202c;
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #11141a;
+            color: #718096;
+            text-align: center;
+            padding: 25px;
+            font-size: 14px;
+            border-top: 1px solid #2d3748;
+        }
+
+        /* Responsive UI optimization */
+        @media (max-width: 768px) {
+            header { flex-direction: column; text-align: center; gap: 15px; position: relative; }
+            header nav { margin-bottom: 5px; }
+            nav a { margin: 0 10px; }
+            .hero h1 { font-size: 32px; }
+            .hero { margin-top: 0; padding: 50px 5%; }
+            .phone-link { font-size: 24px; padding: 10px 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="logo">PRINTER <span>WORLD</span></div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#services">Our Services</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <a href="tel:+917057690201" class="cta-btn">Call Support</a>
+    </header>
+
+    <!-- Hero Section & Background Media Grid -->
+    <section class="hero" id="home">
+        <h1>Premium Multi-Device Repair & Rental Services in Pune</h1>
+        <p>Expert care for your office essentials. We deliver fast diagnostics, high-quality spare parts, and reliable gadget rental solutions right to your desk.</p>
+        
+        <!-- Showcase grid displaying the device backgrounds requested -->
+        <div class="showcase-grid">
+            <div class="showcase-item item-printer">
+                <h3>Advanced Printers</h3>
+            </div>
+            <div class="showcase-item item-laptop">
+                <h3>Laptops & IT Tech</h3>
+            </div>
+            <div class="showcase-item item-plotter">
+                <h3>Wide Format Plotters</h3>
+            </div>
+            <div class="showcase-item item-projector">
+                <h3>High-Res Projectors</h3>
+            </div>
+        </div>
+
+        <!-- On-Site & Doorstep Badges -->
+        <div class="convenience-banner">
+            <div class="badge">📍 On-Site Service</div>
+            <div class="badge">🚗 Door-Step Delivery & Repair</div>
+        </div>
+    </section>
+
+    <!-- Upgraded Services Section -->
+    <section class="services" id="services">
+        <h2>Our Specialized Services</h2>
+        <div class="service-container">
+            
+            <div class="service-card">
+                <h4>Inkjet Printer Repair</h4>
+                <p>Complete troubleshooting for clogged printheads, lines on paper, striping issues, and ink flow problems across all major Inkjet models.</p>
+            </div>
+
+            <div class="service-card">
+                <h4>Laser Printer Repair</h4>
+                <p>Fast solutions for fuser errors, toner smudging, laser scanner issues, and crisp, clear document output restoration.</p>
+            </div>
+
+            <div class="service-card">
+                <h4>Multifunctional Printer Repair</h4>
+                <p>Comprehensive maintenance for all-in-one machines. Handling scanning errors, copying faults, duplexer issues, and network setups.</p>
+            </div>
+
+            <div class="service-card">
+                <h4>ImageRunner Repair & Rental</h4>
+                <p>Specialized commercial service for enterprise-grade ImageRunner machines. Affordable short and long-term rental plans available for corporate offices.</p>
+            </div>
+
+            <div class="service-card">
+                <h4>Plotter Repair & Rental</h4>
+                <p>Precision calibration, carriage belt replacements, and firmware setups for large-format plotters. Flexible rental systems designed for engineers and architects.</p>
+            </div>
+
+            <div class="service-card">
+                <h4>Laptop Repair & Rental</h4>
+                <p>Comprehensive chip-level hardware repair, OS installations, and premium corporate laptop rentals to ensure your work never stalls.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact & Action Bar -->
+    <section class="contact-bar" id="contact">
+        <h2>Ready to Experience Hassel-Free Service?</h2>
+        <p>Book your Door-step or On-site technical service anywhere in Pune. Click below to ring us immediately.</p>
+        <a href="tel:+917057690201" class="phone-link">📞 +91 7057690201</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 PRINTER WORLD - Pune, Maharashtra. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
